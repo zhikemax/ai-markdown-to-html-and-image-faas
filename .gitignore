@@ -1,0 +1,9 @@
+log
+.trae
+docs
+node_modules
+output
+test
+images
+*.md
+config.json

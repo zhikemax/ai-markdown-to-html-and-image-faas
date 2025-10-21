@@ -272,13 +272,16 @@ basekit.addField({
                 'api_key_tooltip': '如何获取 API 密钥',
                 
                 // 表单字段标签
-                'markdown_label': 'markdown文本',
-                'markdown_placeholder': '选择需转换的markdown文本或附件',
+                'markdown_label': ' Markdown文本',
+                'markdown_placeholder': '选择需转换的文本或附件',
                 
                 // 返回结果标题
                 'result_id': 'id',
-                'result_html_url': 'html地址',
-                'result_image_url': '图片地址'
+                'result_html_url': 'Html地址',
+                'result_image_url': '图片地址',
+
+                // 提示信息
+                'prompt_message': '若文本中含有外部url地址，请选择附件的形式上传'
             },
             // 英文语言包 (en-US)
             'en-US': {
@@ -288,12 +291,15 @@ basekit.addField({
                 
                 // 表单字段标签
                 'markdown_label': 'Markdown Text',
-                'markdown_placeholder': 'Select markdown text or attachment to convert',
+                'markdown_placeholder': 'Select text or attachment to convert',
                 
                 // 返回结果标题
                 'result_id': 'id',
                 'result_html_url': 'HTML URL',
-                'result_image_url': 'Image URL'
+                'result_image_url': 'Image URL',
+
+                // 提示信息
+                'prompt_message': 'If the text contains external url addresses, please select the attachment form'
             },
             // 日语语言包 (ja-JP)
             'ja-JP': {
@@ -303,12 +309,15 @@ basekit.addField({
                 
                 // 表单字段标签
                 'markdown_label': 'Markdownテキスト',
-                'markdown_placeholder': '変換するMarkdownテキストまたは添付ファイルを選択',
+                'markdown_placeholder': '変換するテキストまたは添付ファイルを選択',
                 
                 // 返回结果标题
                 'result_id': 'id',
                 'result_html_url': 'HTML URL',
-                'result_image_url': '画像URL'
+                'result_image_url': '画像URL',
+
+                // 提示信息
+                'prompt_message': 'テキストに外部URLアドレスが含まれている場合は、添付フォームを選択してください'
             }
         }
     },
@@ -325,6 +334,12 @@ basekit.addField({
                 supportType: [FieldType.Attachment, FieldType.Text]// 设置支持的字段类型为文本
             },
             validator: { required: true }, // 是否必须填写
+            tooltips: [
+                {
+                    type: 'text',
+                    content: t('prompt_message')
+                }
+            ]
         },
     ],
     // ==================== 4.4 返回结果配置 ====================

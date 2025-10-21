@@ -129,33 +129,21 @@ function validateParams(params) {
 
 /**
  * 清理和格式化Markdown内容
- * 对JSON字符串进行正确的转义处理，确保JSON传输安全
+ * 最小化处理原则：仅统一换行符格式，保留所有空行、空格和缩进
+ * 不做任何转义处理（统一由后端处理）
  * @param {string} content - 原始Markdown内容
- * @returns {string} 转义后的Markdown内容
+ * @returns {string} 格式化后的Markdown内容
  */
 function cleanMarkdownContent(content) {
     if (!content || typeof content !== 'string') {
         return '';
     }
 
-    // 对内容进行JSON转义（前端发送时转义）
-    let escapedContent = content
-        // 转义反斜杠（必须放在最前面）
-        .replace(/\\/g, '\\\\')
-        // 转义双引号
-        .replace(/"/g, '\\"')
-        // 统一换行符格式
+    let cleanedContent = content
+        // 统一换行符格式（Windows → Unix）
         .replace(/\r\n/g, '\n')
-        .replace(/\r/g, '\n')
-        // 处理多余的连续空行（保留双换行用于段落分隔）
-        .replace(/\n{3,}/g, '\n\n')
-        // 移除行尾空白但保留必要格式
-        .replace(/\s+$/gm, '');
-
-    // 去除开头和结尾的多余空白
-    escapedContent = escapedContent.trim();
-
-    return escapedContent;
+        .replace(/\r/g, '\n');
+    return cleanedContent;
 }
 
 /**
